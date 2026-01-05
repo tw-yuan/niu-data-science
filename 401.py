@@ -1,16 +1,18 @@
-import sys
+import matplotlib.pyplot as plt
 
-input = []
-for line in sys.stdin:
-    parts = line.split()
-    if parts:
-        input.extend(parts)
-    if len(input) >= 10:
-        break
+x = [1, 2, 3, 4, 5, 6, 7, 8]
+y1 = [1, 4, 9, 16, 25, 36, 49, 64]
+y2 = [1, 2, 3, 6, 9, 15, 24, 39]
 
-numbers = [int(input[i]) for i in range(10)]
+plt.figure()
+plt.plot(x, y1, 'b--.', linewidth=1)
+plt.plot(x, y2, 'r--.', linewidth=1)
 
-min_value = min(numbers)
+plt.xlim(0, 8)
+plt.ylim(0, 70)
 
-print(min_value)
+plt.title("Figure", fontsize=24)
+plt.xlabel("x-Value", fontsize=16)
+plt.ylabel("y-Value", fontsize=16)
 
+plt.savefig("chart.png")
